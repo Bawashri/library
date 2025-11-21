@@ -1,0 +1,14 @@
+import db from '../../Config/db.js';
+
+export const deletebook =  (req,res) => {
+    const {id} = req.params;
+    const sql= "DELETE FROM books WHERE id=?";
+    db.query(sql, [id], (err,result) => {
+        if(err){
+            console.error("Error in deleting the book");
+            res.status(500).send("Error in deleting the book");
+        } else {
+            res.status(200).send("Book is Successfully deleted");
+        }
+    });
+};
